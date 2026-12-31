@@ -93,9 +93,10 @@ namespace Rimelib.Animation.Frostbite2_0.Frostbite
                 case IdRefBase s_Reference:
                     return new Guid(s_Reference.ReferenceId.Value);
 
-                // The banks store a true bool with every bit set.
+                // The banks of Frostbite 2 store a true bool with every bit set, those of 2013.2 as 1. One that is the same stays as it is.
                 case bool s_Bool:
-                    return s_Bool ? byte.MaxValue : (byte)0;
+                    var s_Stored = p_Owner[p_Field];
+                    return s_Stored is byte s_Byte && s_Byte != 0 == s_Bool ? s_Stored : s_Bool ? byte.MaxValue : (byte)0;
 
                 case IList s_List:
                 {
